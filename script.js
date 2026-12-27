@@ -1,0 +1,1 @@
+console.log("Campus Service Management System loaded successfully!");

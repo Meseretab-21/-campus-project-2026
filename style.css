@@ -1,0 +1,468 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+}
+
+/* Header */
+header {
+    background-color: darkblue;
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+nav a:hover {
+    color: orange;
+}
+
+.login-btn {
+    background-color: orange;
+    border-radius: 5px;
+}
+
+/* Home */
+.home {
+    background-color: lightblue;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.home h1 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.home p {
+    margin-bottom: 25px;
+}
+
+.btn {
+    background-color: darkblue;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* Sections */
+section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+section h2 {
+    margin-bottom: 25px;
+}
+
+/* Services */
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px gray;
+}
+
+.service:hover {
+    transform: translateY(-5px);
+}
+
+/* Footer */
+footer {
+    background-color: darkblue;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+.register-container {
+    width: 400px;
+    margin: 60px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px gray;
+}
+
+.register-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: darkblue;
+}
+
+.register-container label {
+    display: block;
+    margin-top: 15px;
+}
+
+.register-container input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid gray;
+    border-radius: 5px;
+}
+
+.register-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: darkblue;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.register-container button:hover {
+    background-color: blue;
+}
+/* Login Page Styling */
+
+.form-container {
+    width: 90%;
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.form-container h2 {
+    text-align: center;
+    color: darkblue;
+    margin-bottom: 25px;
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.form-container input:focus {
+    outline: none;
+    border-color: darkblue;
+    box-shadow: 0 0 5px lightblue;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 13px;
+    background-color: darkblue;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-container button:hover {
+    background-color: navy;
+}
+
+.form-container p {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.form-container p a {
+    color: darkblue;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.form-container p a:hover {
+    color: orange;
+    text-decoration: underline;
+}
+/* ===== STUDENT DASHBOARD ===== */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f5fa;
+    color: #333;
+}
+
+/* Dashboard Header */
+header {
+    background-color: darkblue;
+    color: white;
+    padding: 20px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h2 {
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: orange;
+    color: white;
+}
+
+/* Dashboard Main Container */
+.form-container {
+    max-width: 1000px;
+    width: 90%;
+    margin: 40px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-container h2 {
+    color: darkblue;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.form-container p {
+    font-size: 17px;
+    color: #555;
+}
+
+/* Services Heading */
+.form-container h3 {
+    color: darkblue;
+    margin-top: 35px;
+    font-size: 23px;
+}
+
+/* Service List */
+.form-container ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.form-container ul li {
+    background-color: #e8efff;
+    padding: 25px;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+    color: darkblue;
+    transition: 0.3s;
+}
+
+.form-container ul li:hover {
+    background-color: darkblue;
+    color: white;
+    transform: translateY(-5px);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .form-container {
+        padding: 20px;
+        margin: 25px auto;
+    }
+
+    .form-container h2 {
+        font-size: 22px;
+    }
+}
+.form-container select,
+.form-container textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.form-container textarea {
+    resize: vertical;
+}
+/* ===== REQUEST SERVICE PAGE ===== */
+
+.form-container {
+    max-width: 550px;
+    width: 90%;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.form-container h2 {
+    text-align: center;
+    color: darkblue;
+    margin-bottom: 30px;
+    font-size: 26px;
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-container select,
+.form-container textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 22px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.form-container select:focus,
+.form-container textarea:focus {
+    outline: none;
+    border-color: darkblue;
+    box-shadow: 0 0 5px lightblue;
+}
+
+.form-container textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 14px;
+    background-color: darkblue;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-container button:hover {
+    background-color: orange;
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+    .form-container {
+        padding: 22px;
+        margin: 25px auto;
+    }
+
+    .form-container h2 {
+        font-size: 22px;
+    }
+}
+/* ===== MY REQUESTS TABLE ===== */
+
+.form-container {
+    max-width: 1100px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background-color: white;
+}
+
+th {
+    background-color: darkblue;
+    color: white;
+    padding: 15px;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+tr:hover {
+    background-color: #e8efff;
+}
+
+td:nth-child(4) {
+    font-weight: bold;
+}
