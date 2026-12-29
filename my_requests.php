@@ -10,13 +10,13 @@ require_once "backend/db.php";
 
 $sql = "SELECT
             sr.request_id,
-            s.service_name,
             sr.description,
             sr.status,
-            sr.request_date
+            sr.provider_status,
+            sr.request_date,
+            s.service_name
         FROM service_requests sr
-        JOIN services s
-        ON sr.service_id = s.service_id
+        JOIN services s ON sr.service_id = s.service_id
         WHERE sr.user_id = :user_id
         ORDER BY sr.request_date DESC";
 
@@ -62,6 +62,7 @@ $requests = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <th>Service</th>
             <th>Description</th>
             <th>Status</th>
+          <th>Provider Progress</th>  
             <th>Date</th>
         </tr>
 
@@ -78,10 +79,23 @@ $requests = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <?php echo htmlspecialchars($request["description"]); ?>
             </td>
 
-            <td>
-                <?php echo htmlspecialchars($request["status"]); ?>
-            </td>
+           <td>
+    <?php if ($request["status"] == "Approved"): ?>
+        <span class="status-approved">Approved</span>
 
+    <?php elseif ($request["status"] == "Rejected"): ?>
+        <span class="status-rejected">Rejected</span>
+
+    <?php else: ?>
+        <span class="status-pending">Pending</span>
+    <?php endif; ?>
+</td>
+
+<td>
+    <?php
+    echo htmlspecialchars($request["provider_status"] ?? "Not Assigned");
+    ?>
+</td>
             <td>
                 <?php echo htmlspecialchars($request["request_date"]); ?>
             </td>

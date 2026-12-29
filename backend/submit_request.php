@@ -88,7 +88,6 @@ echo '
         }
     </style>
 </head>
-
 <body>
     <div class="success-container">
         <div class="success-icon">&#10004;</div>

@@ -35,7 +35,21 @@ try {
         $_SESSION["user_id"] = $user["user_id"];
         $_SESSION["full_name"] = $user["full_name"];
         $_SESSION["role"] = $user["role"];
+if ($user["role"] === "admin") {
 
+    header("Location: ../admin_dashboard.php");
+
+} elseif ($user["role"] === "provider") {
+
+    header("Location: ../provider_dashboard.php");
+
+} else {
+
+    header("Location: ../dashboard.php");
+
+}
+
+exit();
         // Redirect to dashboard
         header("Location: ../dashboard.php");
         exit();

@@ -10,6 +10,12 @@ if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "admin") {
 }
 
 // Get all student service requests
+
+// Get search and filter values
+$search = trim($_GET["search"] ?? "");
+$status = $_GET["status"] ?? "";
+
+// Build the SQL query
 $sql = "SELECT
             sr.request_id,
             u.full_name,
@@ -21,9 +27,28 @@ $sql = "SELECT
         FROM service_requests sr
         JOIN users u ON sr.user_id = u.user_id
         JOIN services s ON sr.service_id = s.service_id
-        ORDER BY sr.request_date DESC";
+        WHERE 1=1";
 
-$stmt = $conn->query($sql);
+$params = [];
+
+// Search by student name
+if ($search !== "") {
+    $sql .= " AND u.full_name LIKE :search";
+    $params["search"] = "%" . $search . "%";
+}
+
+// Filter by request status
+if (in_array($status, ["Pending", "Approved", "Rejected"], true)) {
+    $sql .= " AND sr.status = :status";
+    $params["status"] = $status;
+}
+
+$sql .= " ORDER BY sr.request_date DESC";
+
+// Execute query
+$stmt = $conn->prepare($sql);
+$stmt->execute($params);
+
 $requests = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 // Count requests
@@ -49,7 +74,7 @@ foreach ($requests as $request) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
 
     <style>
         .admin-container {
@@ -125,10 +150,17 @@ foreach ($requests as $request) {
 <header>
     <h2>Campus Service Management</h2>
 
-    <nav>
-        <a href="admin_dashboard.php">Admin Dashboard</a>
-        <a href="backend/logout.php">Logout</a>
-    </nav>
+<nav>
+    <a href="admin_dashboard.php">Dashboard</a>
+
+    <a href="admin_students.php">Manage Students</a>
+
+    <a href="admin_services.php">Manage Services</a>
+
+    <a href="admin_providers.php">Manage Providers</a>
+
+    <a href="backend/logout.php">Logout</a>
+</nav>
 </header>
 
 <div class="admin-container">
@@ -163,7 +195,39 @@ foreach ($requests as $request) {
     <div class="table-container">
 
         <h2>All Student Requests</h2>
+<form method="GET" action="admin_dashboard.php">
 
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by student name..."
+        value="<?php echo htmlspecialchars($_GET['search'] ?? ''); ?>"
+    >
+
+    <select name="status">
+        <option value="">All Status</option>
+
+        <option value="Pending"
+            <?php if (($_GET['status'] ?? '') == 'Pending') echo 'selected'; ?>>
+            Pending
+        </option>
+
+        <option value="Approved"
+            <?php if (($_GET['status'] ?? '') == 'Approved') echo 'selected'; ?>>
+            Approved
+        </option>
+
+        <option value="Rejected"
+            <?php if (($_GET['status'] ?? '') == 'Rejected') echo 'selected'; ?>>
+            Rejected
+        </option>
+    </select>
+
+    <button type="submit">Search / Filter</button>
+
+    <a href="admin_dashboard.php">Show All</a>
+
+</form>
         <table class="admin-table">
 
             <tr>
@@ -207,6 +271,35 @@ foreach ($requests as $request) {
                     <td>
                         <?php echo htmlspecialchars($request["request_date"]); ?>
                     </td>
+               <td>
+    <a href="view_request.php?id=<?php echo $request['request_id']; ?>"
+       class="view-btn">
+        View Details
+    </a>
+</td>     
+               <!-- Action buttons -->
+<td>
+    <?php if ($request["status"] == "Pending"): ?>
+
+        <form action="backend/update_request.php" method="POST">
+
+            <input type="hidden" name="request_id"
+                   value="<?php echo $request['request_id']; ?>">
+
+            <button type="submit" name="status"
+                    value="Approved">Approve</button>
+
+            <button type="submit" name="status"
+                    value="Rejected">Reject</button>
+
+        </form>
+
+    <?php else: ?>
+
+        Completed
+
+    <?php endif; ?>
+</td>     
                 </tr>
 
                 <?php endforeach; ?>
@@ -214,7 +307,7 @@ foreach ($requests as $request) {
             <?php else: ?>
 
                 <tr>
-                    <td colspan="7">No student requests found.</td>
+                    <td colspan="8">No student requests found.</td>
                 </tr>
 
             <?php endif; ?>
